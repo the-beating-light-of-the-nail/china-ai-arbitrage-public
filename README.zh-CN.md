@@ -1,88 +1,134 @@
 # China AI Arbitrage（中国 AI 套利）
 
-> 一个多语言的“中国 AI 模型”比价与资讯站 —— 汇总国产大模型的定价、订阅套餐与按 Token 计费的 API 成本，面向海外开发者。
+> 一个面向海外开发者的**国产 AI 模型定价开放数据集与多语言比价站** —— 汇总编程套餐订阅与按 Token 计费的 API 成本。
 
-[在线站点](https://www.china-ai-arbitrage.xyz) · [使用文档](docs/getting-started.md) · [English](README.md) · [常见问题](docs/faq.md)
+[![代码许可: MIT](https://img.shields.io/badge/代码-MIT-blue.svg)](LICENSE)
+[![数据许可: CC BY 4.0](https://img.shields.io/badge/数据-CC%20BY%204.0-green.svg)](data/LICENSE)
+[![在线状态](https://img.shields.io/website?url=https%3A%2F%2Fwww.china-ai-arbitrage.xyz&label=在线站点)](https://www.china-ai-arbitrage.xyz)
+
+🌐 **在线站点：** <https://www.china-ai-arbitrage.xyz> · 📄 [English](README.md) · ❓ [常见问题](docs/faq.md) · 📚 [使用文档](docs/getting-started.md)
 
 ---
 
-## 项目简介
+## 本仓库是什么
 
-China AI Arbitrage 是一个以英文为主、多语言的内容与比价网站，追踪 **中国 AI 模型服务商的定价、套餐、配额与能力**。既覆盖订阅制的“编程套餐”（可与 Claude Code、Cursor、OpenCode 等客户端配合使用的月度套餐），也覆盖按 Token 计费的 API 定价。
+一份可公开引用的**国产 AI 定价数据集**，加一个小巧的命令行工具把它切成对比表，外加 [china-ai-arbitrage.xyz](https://www.china-ai-arbitrage.xyz) 比价站的文档。
 
-它面向希望使用价格更低的中国 AI 模型、替代西方前沿 API 的海外开发者、AI 工程师和独立开发者。这些用户常常面临语言障碍、人民币计价、中国账号要求以及访问风险等摩擦。本站把原本分散、以中文为主的信息汇总为一个规范化、多语言的参考入口。
+| | |
+|---|---|
+| 📊 **数据集** | **23 个编程套餐** + **29 个 API 模型**，覆盖 **12+ 家服务商**，**24 种语言**。[CC BY 4.0](data/LICENSE) 授权，注明出处即可自由使用。 |
+| 🔧 **命令行** | `scripts/compare.py` 把 JSON 转成 Markdown 对比表（纯 Python 标准库，零依赖）。[MIT](LICENSE) 授权。 |
+| 🌐 **在线站点** | 完整交互站点 —— [编程套餐对比](https://www.china-ai-arbitrage.xyz/plans)、[API 定价](https://www.china-ai-arbitrage.xyz/api-pricing)、[服务商页](https://www.china-ai-arbitrage.xyz/providers)、[免费工具](https://www.china-ai-arbitrage.xyz/tools)。 |
 
-站点当前通过展示广告变现，**不**隶属于其收录的任何服务商。
-
-## 核心功能
-
-- **编程套餐对比** —— 跨服务商的月度套餐规范化视图
-- **API 定价对比** —— 主流国产模型的按 Token 定价，附带能力标签（视觉、函数调用、结构化输出）
-- **官方定价目录** —— 各服务商官方定价页直链
-- **服务商页面** —— 单服务商详情（如 DeepSeek、Kimi/月之暗面、智谱 GLM、阿里通义千问、MiniMax、字节豆包、腾讯混元）
-- **模型与套餐详情页**
-- **优惠 / Deals** —— 限时优惠，含“分时套利”（低谷时段更低价）说明
-- **博客** —— 多语言原创分析与指南
-- **FAQ**
-- **免费工具** —— 中国访问风险检测器、环境指纹工具
-- **RSS 订阅**，获取最新优惠与分析
-- **多语言**：英语、中文、日语、韩语、德语、法语
-
-## 收录的服务商
-
-DeepSeek、Kimi（月之暗面）、智谱 GLM、阿里通义千问、MiniMax、字节豆包、腾讯混元、百度文心一言、科大讯飞星火、小米 MiMo。（服务商覆盖会持续扩展，以上为代表性列表。）
+站点通过展示广告变现，**不**隶属于所收录的任何服务商。所有价格均汇总自服务商官方公开的定价页。
 
 ## 截图
 
-暂未附带截图。计划补充的截图清单见 [`screenshots/README.md`](screenshots/README.md)，或直接访问 [在线站点](https://www.china-ai-arbitrage.xyz)。
+| [首页](https://www.china-ai-arbitrage.xyz) | [API 定价](https://www.china-ai-arbitrage.xyz/api-pricing) |
+|:---:|:---:|
+| ![首页](screenshots/01-home.png) | ![API 定价](screenshots/02-api-pricing.png) |
 
-## 快速开始
+| [编程套餐](https://www.china-ai-arbitrage.xyz/plans) | [服务商页 — Kimi](https://www.china-ai-arbitrage.xyz/providers/kimi) |
+|:---:|:---:|
+| ![编程套餐](screenshots/03-plans-coding-comparison.png) | ![服务商详情](screenshots/04-provider-detail.png) |
 
-直接访问站点：**https://www.china-ai-arbitrage.xyz**
+## 数据集
 
-通过语言切换器阅读英文、中文、日文、韩文、德文或法文。可从首页的编程套餐对比开始，也可进入 API 定价、服务商、优惠或博客板块。
+两个 JSON 快照位于 [`data/`](data/)，站点同时也以实时端点发布同一份数据——你可以固定快照，也可以随时拉取最新。
 
-> 本仓库为 **公开展示仓库**，不包含应用源代码。详见下文 [许可与源码可用性](#许可与源码可用性)。
+| 快照 | 记录数 | 实时端点 |
+|---|---|---|
+| [`data/plans.json`](data/plans.json) | 23 个编程套餐订阅 | `https://www.china-ai-arbitrage.xyz/data/plans.json` |
+| [`data/api-pricing.json`](data/api-pricing.json) | 29 个 API 模型（中国 vs 北美/欧洲） | `https://www.china-ai-arbitrage.xyz/data/api-pricing.json` |
 
-## 适用场景
+多语言字段（`platform`、`model`、`note` 等）是按 locale 为键的对象（`en`、`zh`、`ja`、`ko`、`de`、`fr`…）。价格为带币种符号的展示字符串（如 `¥3.00`、`$0.30`），API 按每百万 Token 计。每条记录都回链到服务商**官方**定价页（`url`），任何数值都可上游核验。完整 schema 见 [`data/README.md`](data/README.md)。
 
-- **选择编程套餐** —— 订阅国产 AI 服务商前，横向比较月度套餐
-- **估算 API 成本** —— 针对你的负载，比较各模型的按 Token 价格
-- **了解访问风险** —— 在决定前核查服务商的账号或地区要求
-- **发现分时优惠** —— 找到 Token 成本更低的低谷时段
+### 快速开始
+
+```bash
+# 按输入价排序，看最便宜的中国代码模型
+python3 scripts/compare.py api --region CN --category code --sort input --limit 5
+
+# 全部编程套餐
+python3 scripts/compare.py plans
+
+# 从在线站点刷新本地快照
+python3 scripts/compare.py fetch
+```
+
+输出示例（`api --region CN --category code --sort input --limit 5`）：
+
+```markdown
+| Provider | Model | Input /1M | Cached /1M | Output /1M | Context | Region |
+|---|---|---|---|---|---|---|
+| Xiaomi (MiMo) | MiMo-V2.5-Pro | $0.435 | — | $0.87 | 1M | CN |
+| Kimi (Moonshot AI) | Kimi K2.7 Code | ¥6.50 | — | ¥27.00 | 262K | CN |
+| Kimi (Moonshot AI) | Kimi K3 | ¥20.00 | ¥2.00 | ¥100.00 | 1M | CN |
+```
+
+## 在线站点工具
+
+| 工具 | 作用 |
+|---|---|
+| [编程套餐对比](https://www.china-ai-arbitrage.xyz/plans) | 跨服务商的月度套餐规范化对比 |
+| [API 定价对比](https://www.china-ai-arbitrage.xyz/api-pricing) | 按 Token 定价，附能力标签（视觉、函数调用…） |
+| [额度对比](https://www.china-ai-arbitrage.xyz/quota-comparison) | 各套餐额度/性价比横向比较 |
+| [API 中转站](https://www.china-ai-arbitrage.xyz/api-relays) | 第三方中转/分销商对比 |
+| [账号报价板](https://www.china-ai-arbitrage.xyz/account-prices) | 灰产账号市场价格看板 |
+| [中国访问风险检测](https://www.china-ai-arbitrage.xyz/tools/cn-risk) | 订阅前核查地区/账号要求 |
+| [环境指纹检测](https://www.china-ai-arbitrage.xyz/tools/env-fingerprint) | 检测代理/地区指纹问题 |
+| [RSS 订阅](https://www.china-ai-arbitrage.xyz/feed.xml) | 最新分析与优惠 |
+
+## 收录的服务商
+
+DeepSeek、[Kimi（月之暗面）](https://www.china-ai-arbitrage.xyz/providers/kimi)、
+[智谱 GLM](https://www.china-ai-arbitrage.xyz/providers/zhipu)、
+[阿里通义千问](https://www.china-ai-arbitrage.xyz/providers/qwen)、
+MiniMax、字节豆包、腾讯混元、百度文心一言、科大讯飞星火、小米 MiMo 等。
+覆盖持续扩展，完整列表见在线 [服务商索引](https://www.china-ai-arbitrage.xyz/providers)。
 
 ## 技术栈
 
 以下技术均经项目配置文件确认：
 
-- [Nuxt 3](https://nuxt.com/)（Vue 3 元框架，SSR + 缓存）
-- [Vue 3](https://vuejs.org/)
-- [@nuxtjs/i18n](https://i18n.nuxtjs.org/)（6 种语言，带语言前缀路由）
-- [@nuxtjs/sitemap](https://github.com/nuxt-modules/sitemap)
-- [@nuxt/image](https://image.nuxt.com/)
-- [Prisma](https://www.prisma.io/) + SQLite（Schema 已搭建）
-- 严格模式的 [TypeScript](https://www.typescriptlang.org/)
-- [Vite](https://vitejs.dev/)
+- [Nuxt 3](https://nuxt.com/)（Vue 3 元框架，SSR + 缓存）+ [Vue 3](https://vuejs.org/)
+- [@nuxtjs/i18n](https://i18n.nuxtjs.org/) —— **24 种语言**，带语言前缀路由（英文为默认）
+- [@nuxtjs/sitemap](https://github.com/nuxt-modules/sitemap)、[@nuxt/image](https://image.nuxt.com/)
+- [Prisma](https://www.prisma.io/) + SQLite、严格模式 [TypeScript](https://www.typescriptlang.org/)、[Vite](https://vitejs.dev/)
 - Node.js >= 22.12.0
+
+## 适用场景
+
+- **选择编程套餐** —— 订阅前横向比较月度套餐
+- **估算 API 成本** —— 针对你的负载比较按 Token 价格
+- **了解访问风险** —— 提前核查账号/地区要求
+- **发现分时优惠** —— 找到 Token 成本更低的低谷时段
+
+## 数据纠错与反馈
+
+价格变动频繁。若发现记录陈旧或有误：
+
+- 提一个 [Issue](https://github.com/the-beating-light-of-the-nail/china-ai-arbitrage-public/issues)，附上服务商**官方**定价页链接，或
+- 参见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+请勿在报告中包含 API Key、Token 或个人数据 —— 见 [SECURITY.md](SECURITY.md)。
+
+## 许可
+
+| 组件 | 许可 |
+|---|---|
+| `scripts/`（命令行） | [MIT](LICENSE) |
+| `data/`（数据快照） | [CC BY 4.0](data/LICENSE) —— 注明 `China AI Arbitrage (https://www.china-ai-arbitrage.xyz)` |
+| 文档与截图 | 保留所有权利 |
+| 在线站点应用源码 | 专有 —— **不**在本仓库 |
+
+详见 [`LICENSE-STATUS.md`](LICENSE-STATUS.md)。
 
 ## 路线图
 
-代表性方向（非承诺，可能调整）：
+代表性方向（非承诺）：
 
 - 扩充服务商与模型覆盖
-- 提升各支持语言的翻译完整度
-- 增加更多对比与“某场景最佳模型”指南
-- 完善免费工具
+- 增加每周/每月自动刷新快照
+- 增加更多"某场景最佳模型"对比指南
 - 改进数据时效性校验
-
-## 反馈
-
-- 关于 **本展示仓库**（文档、链接、截图）的问题，请提 GitHub Issue。
-- 关于线上站点的定价更正，请附上官方来源链接。
-- 请勿在公开报告中包含 API Key、Token 或个人数据。见 [SECURITY.md](SECURITY.md)。
-
-## 许可与源码可用性
-
-本仓库仅包含 **公开产品文档**。应用源代码与定价/套餐数据集另行维护，**不** 包含于此。
-
-未对专有源代码或数据集授予任何开源许可证。详见 [`LICENSE-STATUS.md`](LICENSE-STATUS.md)。

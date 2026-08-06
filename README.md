@@ -1,88 +1,147 @@
 # China AI Arbitrage
 
-> A multilingual comparison hub for Chinese AI model pricing, coding plans, and per-token API costs — built for developers outside China who want to use these models.
+> An open dataset and multilingual comparison hub for **Chinese AI model pricing** — coding-plan subscriptions and per-token API costs — built for developers outside China.
 
-[Live Site](https://www.china-ai-arbitrage.xyz) · [Documentation](docs/getting-started.md) · [中文说明](README.zh-CN.md) · [FAQ](docs/faq.md)
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-green.svg)](data/LICENSE)
+[![Live Site](https://img.shields.io/website?url=https%3A%2F%2Fwww.china-ai-arbitrage.xyz&label=live%20site)](https://www.china-ai-arbitrage.xyz)
+
+🌐 **Live site:** <https://www.china-ai-arbitrage.xyz> · 📄 [中文说明](README.zh-CN.md) · ❓ [FAQ](docs/faq.md) · 📚 [Getting started](docs/getting-started.md)
 
 ---
 
-## Overview
+## What this repository is
 
-China AI Arbitrage is an English-first, multilingual content and comparison website that tracks **pricing, plans, quotas, and capabilities of Chinese AI model providers**. It covers both subscription "coding plans" (monthly tiers usable with tools such as Claude Code, Cursor, and OpenCode-style clients) and pay-per-token API pricing.
+A public, citable **pricing dataset** for Chinese AI models, plus a small CLI to
+slice it into comparison tables, plus the documentation for the
+[china-ai-arbitrage.xyz](https://www.china-ai-arbitrage.xyz) comparison site.
 
-It is built for international developers, AI engineers, and indie hackers who want to use cheaper Chinese AI models as alternatives to Western frontier APIs, but who face friction from the language barrier, CNY-denominated pricing, China-account requirements, and access risk. The site consolidates that scattered, mostly Chinese-language information into one normalized, multilingual reference.
+| | |
+|---|---|
+| 📊 **Dataset** | Machine-readable snapshots of **23 coding plans** and **29 API models** across **12+ providers**, in **24 languages**. Licensed [CC BY 4.0](data/LICENSE) — free to reuse with attribution. |
+| 🔧 **CLI** | `scripts/compare.py` turns the JSON into Markdown comparison tables (Python stdlib, no deps). Licensed [MIT](LICENSE). |
+| 🌐 **Live site** | The full interactive site — [coding plans comparison](https://www.china-ai-arbitrage.xyz/plans), [API pricing](https://www.china-ai-arbitrage.xyz/api-pricing), [provider pages](https://www.china-ai-arbitrage.xyz/providers), [free tools](https://www.china-ai-arbitrage.xyz/tools). |
 
-The site is currently monetized with display advertising. It is **not** affiliated with any of the providers it covers.
-
-## Features
-
-- **Coding plans comparison** — a normalized view of monthly coding-plan tiers across providers
-- **API pricing comparison** — per-token pricing for major Chinese AI models, with capability tags (vision, function calling, structured output)
-- **Official pricing directory** — deep links to each provider's official pricing page
-- **Provider pages** — per-provider detail (e.g. DeepSeek, Kimi/Moonshot, Zhipu GLM, Alibaba Qwen, MiniMax, ByteDance Doubao, Tencent Hunyuan)
-- **Model and plan detail pages**
-- **Deals** — time-sensitive offers, including off-peak ("time arbitrage") pricing notes
-- **Blog** — original analysis and guides, in multiple languages
-- **FAQ**
-- **Free tools** — a China-access risk checker and an environment fingerprint tool
-- **RSS feed** for latest deals and analysis
-- **Multilingual**: English, Chinese, Japanese, Korean, German, French
-
-## Providers covered
-
-DeepSeek, Kimi (Moonshot), Zhipu GLM, Alibaba Qwen, MiniMax, ByteDance Doubao, Tencent Hunyuan, Baidu ERNIE, iFLYTEK Spark, and Xiaomi MiMo. (Provider coverage expands over time; treat this list as representative.)
+The site is monetized with display ads and is **not** affiliated with any
+provider it covers. All prices are compiled from providers' official, publicly
+available pricing pages.
 
 ## Screenshots
 
-Screenshots are not bundled in this repository yet. See [`screenshots/README.md`](screenshots/README.md) for the planned list, or visit the [live site](https://www.china-ai-arbitrage.xyz).
+| [Homepage](https://www.china-ai-arbitrage.xyz) | [API pricing](https://www.china-ai-arbitrage.xyz/api-pricing) |
+|:---:|:---:|
+| ![Homepage](screenshots/01-home.png) | ![API pricing](screenshots/02-api-pricing.png) |
 
-## Getting Started
+| [Coding plans](https://www.china-ai-arbitrage.xyz/plans) | [Provider page — Kimi](https://www.china-ai-arbitrage.xyz/providers/kimi) |
+|:---:|:---:|
+| ![Coding plans](screenshots/03-plans-coding-comparison.png) | ![Provider detail](screenshots/04-provider-detail.png) |
 
-Just visit the site: **https://www.china-ai-arbitrage.xyz**
+## The dataset
 
-Use the language switcher to read in English, Chinese, Japanese, Korean, German, or French. Start from the homepage coding-plans comparison, or jump to API pricing, providers, deals, or the blog.
+Two JSON snapshots live under [`data/`](data/). The same data is also published
+as live endpoints on the site, so you can either pin a snapshot or fetch fresh.
 
-> This repository is a **public showcase**. The application source code is not bundled here. See [License and Source Availability](#license-and-source-availability).
+| Snapshot | Records | Live endpoint |
+|---|---|---|
+| [`data/plans.json`](data/plans.json) | 23 coding-plan subscriptions | `https://www.china-ai-arbitrage.xyz/data/plans.json` |
+| [`data/api-pricing.json`](data/api-pricing.json) | 29 API models (China vs NA/EU) | `https://www.china-ai-arbitrage.xyz/data/api-pricing.json` |
 
-## Use Cases
+Multilingual text fields (`platform`, `model`, `note`, …) are objects keyed by
+locale (`en`, `zh`, `ja`, `ko`, `de`, `fr`, …). Prices are display strings with
+the currency symbol included (e.g. `¥3.00`, `$0.30`), per 1M tokens for API.
+Every record links back to the provider's **official** pricing page (`url`) so
+any value can be verified upstream. See [`data/README.md`](data/README.md) for
+the full schema.
 
-- **Choosing a coding plan** — compare monthly tiers before subscribing to a Chinese AI provider
-- **Estimating API cost** — compare per-token pricing across models for your workload
-- **Understanding access risk** — check what account or region requirements a provider has before committing
-- **Finding time-based savings** — spot off-peak pricing windows where token costs are lower
+### Quick start
+
+```bash
+# Cheapest Chinese code models by input price
+python3 scripts/compare.py api --region CN --category code --sort input --limit 5
+
+# All coding plans
+python3 scripts/compare.py plans
+
+# Refresh the local snapshots from the live site
+python3 scripts/compare.py fetch
+```
+
+Example output (`api --region CN --category code --sort input --limit 5`):
+
+```markdown
+| Provider | Model | Input /1M | Cached /1M | Output /1M | Context | Region |
+|---|---|---|---|---|---|---|
+| Xiaomi (MiMo) | MiMo-V2.5-Pro | $0.435 | — | $0.87 | 1M | CN |
+| Kimi (Moonshot AI) | Kimi K2.7 Code | ¥6.50 | — | ¥27.00 | 262K | CN |
+| Kimi (Moonshot AI) | Kimi K3 | ¥20.00 | ¥2.00 | ¥100.00 | 1M | CN |
+```
+
+## Online tools on the live site
+
+| Tool | What it does |
+|---|---|
+| [Coding plans comparison](https://www.china-ai-arbitrage.xyz/plans) | Monthly subscription tiers across providers, normalized |
+| [API pricing comparison](https://www.china-ai-arbitrage.xyz/api-pricing) | Per-token pricing with capability tags (vision, function calling, …) |
+| [Quota comparison](https://www.china-ai-arbitrage.xyz/quota-comparison) | Side-by-side quota/value across plans |
+| [API relay stations](https://www.china-ai-arbitrage.xyz/api-relays) | Third-party relay/reseller comparison |
+| [Account prices](https://www.china-ai-arbitrage.xyz/account-prices) | Gray-market account pricing board |
+| [China-access risk checker](https://www.china-ai-arbitrage.xyz/tools/cn-risk) | Check region/account requirements before subscribing |
+| [Environment fingerprint](https://www.china-ai-arbitrage.xyz/tools/env-fingerprint) | Detect proxy/region fingerprint issues |
+| [RSS feed](https://www.china-ai-arbitrage.xyz/feed.xml) | Latest analysis and deals |
+
+## Providers covered
+
+DeepSeek, [Kimi (Moonshot)](https://www.china-ai-arbitrage.xyz/providers/kimi),
+[Zhipu GLM](https://www.china-ai-arbitrage.xyz/providers/zhipu),
+[Alibaba Qwen](https://www.china-ai-arbitrage.xyz/providers/qwen), MiniMax,
+ByteDance Doubao, Tencent Hunyuan, Baidu ERNIE, iFLYTEK Spark, Xiaomi MiMo,
+and more. Coverage expands over time; see the live
+[providers index](https://www.china-ai-arbitrage.xyz/providers) for the current
+list.
 
 ## Technology
 
 Confirmed from the project's configuration files:
 
-- [Nuxt 3](https://nuxt.com/) (Vue 3 meta-framework, SSR with caching)
-- [Vue 3](https://vuejs.org/)
-- [@nuxtjs/i18n](https://i18n.nuxtjs.org/) (6 locales, locale-prefixed URLs)
-- [@nuxtjs/sitemap](https://github.com/nuxt-modules/sitemap)
-- [@nuxt/image](https://image.nuxt.com/)
-- [Prisma](https://www.prisma.io/) with SQLite (schema scaffolded)
-- [TypeScript](https://www.typescriptlang.org/) in strict mode
-- [Vite](https://vitejs.dev/)
+- [Nuxt 3](https://nuxt.com/) (Vue 3 meta-framework, SSR with caching) + [Vue 3](https://vuejs.org/)
+- [@nuxtjs/i18n](https://i18n.nuxtjs.org/) — **24 locales**, locale-prefixed URLs (English default)
+- [@nuxtjs/sitemap](https://github.com/nuxt-modules/sitemap), [@nuxt/image](https://image.nuxt.com/)
+- [Prisma](https://www.prisma.io/) + SQLite, strict [TypeScript](https://www.typescriptlang.org/), [Vite](https://vitejs.dev/)
 - Node.js >= 22.12.0
+
+## Use cases
+
+- **Choose a coding plan** — compare monthly tiers before subscribing
+- **Estimate API cost** — compare per-token pricing for your workload
+- **Understand access risk** — check account/region requirements up front
+- **Find time-based savings** — spot off-peak ("time arbitrage") pricing windows
+
+## Data corrections & feedback
+
+Prices change constantly. If a record is stale or wrong:
+
+- Open an [Issue](https://github.com/the-beating-light-of-the-nail/china-ai-arbitrage-public/issues) with a link to the provider's **official** pricing page, or
+- See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Do not include API keys, tokens, or personal data in reports — see
+[SECURITY.md](SECURITY.md).
+
+## License
+
+| Component | License |
+|---|---|
+| `scripts/` (CLI) | [MIT](LICENSE) |
+| `data/` (dataset snapshots) | [CC BY 4.0](data/LICENSE) — attribute `China AI Arbitrage (https://www.china-ai-arbitrage.xyz)` |
+| Documentation & screenshots | All rights reserved |
+| Live site application source | Proprietary — **not** in this repository |
+
+Full details in [`LICENSE-STATUS.md`](LICENSE-STATUS.md).
 
 ## Roadmap
 
-Representative directions (not commitments, subject to change):
+Representative directions (not commitments):
 
 - Expand provider and model coverage
-- Improve translation completeness across the supported languages
-- Add more comparison and "best model for X" guides
-- Refine the free tools
-- Improve data freshness verification
-
-## Feedback
-
-- For issues with **this showcase repository** (docs, links, screenshots), open a GitHub Issue.
-- For factual pricing corrections on the live site, please include the official source link.
-- Do not include API keys, tokens, or personal data in public reports. See [SECURITY.md](SECURITY.md).
-
-## License and Source Availability
-
-This repository contains **public product documentation only**. The application source code and the pricing/plans dataset are maintained separately and are **not** bundled here.
-
-No open-source license has been granted for the proprietary source code or dataset. See [`LICENSE-STATUS.md`](LICENSE-STATUS.md).
+- Add weekly/monthly automated snapshot refresh
+- More "best model for X" comparison guides
+- Improve data-freshness verification

@@ -1,31 +1,46 @@
 # License Status
 
-This repository currently contains **public product documentation and promotional materials only** for China AI Arbitrage.
+This repository contains **public documentation, open data snapshots, and
+utility scripts** for [China AI Arbitrage](https://www.china-ai-arbitrage.xyz).
+The application source code of the live site is **not** included.
 
-The proprietary application source code and the pricing/plans dataset are **not** included in this repository.
+## What is in this repository, and under which license
 
-## What is in this repository
-
-- `README.md` / `README.zh-CN.md` — project introduction
-- `docs/` — getting started, FAQ, and privacy/security notes
-- `screenshots/` — screenshot inventory (images to be added)
-- `SECURITY.md`, `CHANGELOG.md`, `ROADMAP.md`, `CONTRIBUTING.md` — repository policy and project information
-- `github-metadata.md` — suggested GitHub repository metadata
-- `.gitignore`, `.env.example` — repository housekeeping files
+| Content | Location | License |
+|---|---|---|
+| Utility scripts (pricing comparison CLI) | `scripts/` | [MIT](LICENSE) |
+| Pricing dataset snapshots | `data/` | [CC BY 4.0](data/LICENSE) |
+| Product documentation | `README*.md`, `docs/`, `*.md` | All rights reserved (see below) |
+| Screenshots | `screenshots/` | All rights reserved (see below) |
+| Repository housekeeping | `.gitignore`, `.env.example`, etc. | MIT |
 
 ## What is NOT in this repository
 
 - The application source code (Nuxt pages, components, server routes, i18n config)
-- The pricing/plans dataset (`data/`, `public/data/`)
-- Provider logos and blog/deal content
+- Provider logos and blog content
 - Deployment configuration
 
-## Ownership and rights
+The application source code remains proprietary. No open-source license is
+granted for it; reuse, redistribution, or modification is not permitted
+without explicit written permission.
 
-Unless explicitly stated otherwise, all product names, branding, documentation, dataset content, and related materials remain the property of their respective owner.
+## About the dataset
 
-**No open-source license (such as MIT, Apache-2.0, or GPL) has been granted** for the proprietary source code or dataset. Reuse, redistribution, or modification is not permitted without explicit written permission.
+The snapshots in `data/` are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and
+adapt them, including commercially, as long as you attribute:
+
+> China AI Arbitrage (https://www.china-ai-arbitrage.xyz), CC BY 4.0
+
+The same data is also served as live JSON endpoints
+(`https://www.china-ai-arbitrage.xyz/data/plans.json`,
+`https://www.china-ai-arbitrage.xyz/data/api-pricing.json`). The CC BY 4.0
+grant applies to the snapshot files in this repository.
 
 ## A note on third-party content
 
-Provider names, model names, and logos referenced by this site belong to their respective owners. This project is an independent comparison/reference site and is **not** affiliated with, endorsed by, or sponsored by any of the providers it covers.
+Provider names, model names, and logos referenced by this project belong to
+their respective owners. This project is an independent comparison/reference
+site and is **not** affiliated with, endorsed by, or sponsored by any of the
+providers it covers. Pricing data is compiled from providers' official,
+publicly available pricing pages.
